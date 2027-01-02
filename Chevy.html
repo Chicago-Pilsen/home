@@ -1,139 +1,603 @@
 <!DOCTYPE html>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Fertech  Repair</title>
+    <meta name="description" content="A clear, modern Chevrolet TPMS relearn guide covering indirect and direct TPMS systems.">
+    <title>Chevrolet TPMS Relearn Guide | Fertech Repair</title>
     <style>
-        /* Import fonts from Google Fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Open+Sans&display=swap');
-        
-        /* Rest of your CSS styles */
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Oswald', sans-serif;
+        :root {
+            --ink: #10213a;
+            --muted: #64748b;
+            --navy: #07182e;
+            --blue: #225ea8;
+            --blue-bright: #3b82f6;
+            --gold: #e8b04a;
+            --paper: #f5f7fb;
+            --white: #ffffff;
+            --line: #dde5ef;
+            --success: #16866a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.6;
+        }
+
+        .topbar {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .nav {
+            max-width: 1180px;
+            height: 72px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 13px;
+        }
+
+        .nav-link {
+            color: #dbe8f8;
+            text-decoration: none;
+            font-size: 14px;
             font-weight: 700;
         }
-        
-        body, p, li, a {
-            font-family: 'Open Sans', sans-serif;
+
+        .nav-link:hover {
+            color: var(--white);
         }
-        .sideways-name {
-            position: fixed;
-            top: 50%;
-            left: 10px;
-            transform: translateY(-50%);
-            writing-mode: vertical-rl;
-            transform: rotate(180deg) translateY(50%);
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
-            font-size: 32px;
-            color: #ecf0f1;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            background-color: rgba(41, 128, 185, 0.7);
-            padding: 15px 5px;
-            border-radius: 5px;
-            letter-spacing: 2px;
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, rgba(7, 24, 46, 0.98), rgba(34, 94, 168, 0.92)),
+                var(--navy);
+            color: var(--white);
         }
-        .content-container {
-            margin-left: 60px;
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -180px;
+            top: -220px;
+            border: 90px solid rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
         }
-        
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .sideways-name {
-                font-size: 24px;
-                left: 5px;
+
+        .hero-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 82px 24px 88px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 18px;
+            color: #ffd889;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        h1 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 0.98;
+            letter-spacing: -0.055em;
+        }
+
+        .hero-copy {
+            max-width: 620px;
+            margin: 24px 0 32px;
+            color: #d8e5f4;
+            font-size: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .button-primary {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .button-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            color: var(--white);
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 58px 24px 72px;
+        }
+
+        .updates {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin: -98px 0 52px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .update-card {
+            min-height: 150px;
+            padding: 24px;
+            border: 1px solid rgba(16, 33, 58, 0.08);
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: 0 16px 40px rgba(7, 24, 46, 0.12);
+        }
+
+        .update-card span {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .update-card p {
+            margin: 0;
+            color: #40516a;
+            font-size: 15px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section-heading h2 {
+            margin: 4px 0 0;
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+        }
+
+        .section-kicker {
+            margin: 0;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .method-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--white);
+        }
+
+        .method-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .method-header h3 {
+            margin: 0 0 4px;
+            font-size: 22px;
+        }
+
+        .method-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .steps {
+            list-style: none;
+            margin: 0;
+            padding: 8px 24px 20px;
+            counter-reset: steps;
+        }
+
+        .steps li {
+            position: relative;
+            min-height: 76px;
+            padding: 16px 0 12px 48px;
+            border-bottom: 1px solid #edf1f6;
+            counter-increment: steps;
+        }
+
+        .steps li:last-child {
+            border-bottom: 0;
+        }
+
+        .steps li::before {
+            content: counter(steps);
+            position: absolute;
+            left: 0;
+            top: 18px;
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #edf4fd;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .steps strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .steps span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .procedure {
+            margin-top: 58px;
+        }
+
+        .sequence {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--white);
+        }
+
+        .sequence-item {
+            min-height: 190px;
+            padding: 24px 20px;
+            border-right: 1px solid var(--line);
+        }
+
+        .sequence-item:last-child {
+            border-right: 0;
+        }
+
+        .position {
+            display: inline-grid;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 34px;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--navy);
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        .sequence-item strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .sequence-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .troubleshoot {
+            margin-top: 58px;
+        }
+
+        .callout-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .callout {
+            padding: 24px;
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            background: var(--white);
+            box-shadow: 0 8px 24px rgba(7, 24, 46, 0.06);
+        }
+
+        .callout h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .callout p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer {
+            padding: 28px 24px;
+            background: var(--navy);
+            color: #aebed1;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .updates {
+                grid-template-columns: 1fr;
+                margin-top: -40px;
             }
-            .content-container {
-                margin-left: 40px;
+
+            .update-card {
+                min-height: 0;
+            }
+
+            .method-grid,
+            .callout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sequence {
+                grid-template-columns: 1fr;
+            }
+
+            .sequence-item {
+                min-height: 0;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .sequence-item:last-child {
+                border-bottom: 0;
+            }
+
+            .position {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .nav {
+                height: 64px;
+                padding-inline: 16px;
+            }
+
+            .nav-link {
+                display: none;
+            }
+
+            .hero-inner {
+                padding: 62px 16px 64px;
+            }
+
+            main {
+                padding-inline: 16px;
+            }
+
+            .section-heading {
+                align-items: start;
+            }
+
+            .updates {
+                margin-top: -24px;
             }
         }
     </style>
 </head>
-<body style="background-color: #2c3e50; color: white;"></body>
-<div class="sideways-name">FERNANDO</div>
+<body>
+    <header class="topbar">
+        <nav class="nav" aria-label="Primary navigation">
+            <a class="brand" href="#top" aria-label="Fertech Repair home">
+                <span class="brand-mark">FR</span>
+                <span>Fertech Repair</span>
+            </a>
+            <a class="nav-link" href="#methods">TPMS Relearn</a>
+        </nav>
+    </header>
 
-    <Center><h1>CHEVROLET TPMS Relearn Diagnostic </h1>
-     <div class="alert alert-info" role="alert">
-                <h4 class="alert-heading">Latest TPMS Updates (2024)</h4>
-                <ul class="text-start">
-                    <li>New Chevy models (2022+) may require special TPMS tools with wireless capabilities</li>
-                    <li>Some models now support auto-relearn after 20 minutes of driving above 30 mph</li>
-                    <li>Multi-frequency sensors (315/433 MHz) now available for broader compatibility</li>
-                </ul>
+    <section class="hero" id="top">
+        <div class="hero-inner">
+            <p class="eyebrow">Chevrolet diagnostics</p>
+            <h1>TPMS relearn, made clear.</h1>
+            <p class="hero-copy">Identify the right procedure for your Chevrolet and match each tire pressure sensor with confidence.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#methods">Find the procedure</a>
+                <a class="button button-secondary" href="#sensor-order">Sensor activation order</a>
             </div>
-    </Center>
-    
+        </div>
+    </section>
 
-    <div class="mermaid">
-        graph TD
-        A[Start Chevy TPMS Relearn] --> B{Determine Model Year/Type}
-    
-        B -->|First Generation<br>Indirect TPMS| C[No Specific Relearn Needed]
-        C --> D[Ensure tires properly inflated<br>Drive 10+ minutes at 30+ mph]
-        D --> E[TPMS Should Reset Automatically]
-        
-        B -->|2007+ Models<br>Direct TPMS| F[Direct TPMS Relearn Required]
-        
-        F --> G{Select Relearn Method}
-        
-        G -->|Basic Method<br>Using DIC| H[Set parking brake<br>Turn ignition to ON/RUN<br>with engine OFF]
-        H --> I[Use MENU button to access<br>Vehicle Information in DIC]
-        I --> J[Scroll to Tire Pressure Menu<br>Press SET/CLR button]
-        
-        G -->|OBD Method<br>Using Scan Tool| K[Connect TPMS Tool with<br>OBD capability to vehicle]
-        K --> L[Select make/model/year<br>Follow tool instructions<br>for OBD relearn]
-        L --> M[Tool transfers sensor IDs<br>through OBD port]
-        
-        J --> N[Vehicle enters<br>sensor matching process]
-        N --> O[Horn chirps to<br>signal relearn mode active]
-        
-        O --> P[Use TPMS tool to<br>activate LF tire sensor]
-        P --> Q[Horn chirps to<br>confirm sensor recognized]
-        
-        Q --> R[Move to RF tire<br>Activate sensor with tool]
-        R --> S[Horn chirps to<br>confirm sensor recognized]
-        
-        S --> T[Move to RR tire<br>Activate sensor with tool]
-        T --> U[Horn chirps to<br>confirm sensor recognized]
-        
-        U --> V[Move to LR tire<br>Activate sensor with tool]
-        V --> W[Horn chirps to<br>confirm sensor recognized]
-        
-        M --> X[TPMS Relearn Complete]
-        W --> X
-        
-        P --> Y{Error?}
-        Q --> Y
-        S --> Y
-        U --> Y
-        W --> Y
-        
-        Y -->|Two Horn Chirps<br>Before Completion| Z[Relearn Failed]
-        Z --> AA[Restart Procedure]
-        AA --> G
-        
-        X --> AB[End Chevy TPMS Relearn]
-            
-            style A fill:#c0392b,stroke:#fff,stroke-width:2px,color:#fff
-            style B fill:#34495e,stroke:#fff,stroke-width:2px,color:#fff
-            style D fill:#34495e,stroke:#fff,stroke-width:2px,color:#fff
-            style G fill:#34495e,stroke:#fff,stroke-width:2px,color:#fff
-            style I fill:#34495e,stroke:#fff,stroke-width:2px,color:#fff
-            style K fill:#34495e,stroke:#fff,stroke-width:2px,color:#fff
-    </div>
-</center>
-    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-    <script>
-        mermaid.initialize({ 
-            theme: 'dark',
-            startOnLoad: true
-        });
-    </script>
+    <main>
+        <section class="updates" aria-label="TPMS overview">
+            <article class="update-card">
+                <span>Newer models</span>
+                <p>2022 and newer vehicles may require a TPMS tool with wireless sensor capabilities.</p>
+            </article>
+            <article class="update-card">
+                <span>Drive relearn</span>
+                <p>Some vehicles complete an automatic relearn after driving above 30 mph for roughly 20 minutes.</p>
+            </article>
+            <article class="update-card">
+                <span>Sensor frequencies</span>
+                <p>Verify whether the vehicle uses 315 MHz or 433 MHz sensors before choosing replacements.</p>
+            </article>
+        </section>
+
+        <section id="methods">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Choose a method</p>
+                    <h2>Relearn options</h2>
+                </div>
+            </div>
+
+            <div class="method-grid">
+                <article class="method-card">
+                    <header class="method-header">
+                        <h3>Driver Information Center</h3>
+                        <p>Available on many vehicles with direct TPMS</p>
+                    </header>
+                    <ol class="steps">
+                        <li><strong>Prepare the vehicle</strong><span>Set the parking brake and turn the ignition to ON/RUN with the engine off.</span></li>
+                        <li><strong>Open vehicle information</strong><span>Use the steering wheel controls or MENU button to find the Vehicle Information screen.</span></li>
+                        <li><strong>Start tire relearn</strong><span>Open the Tire Pressure menu and press SET/CLR to begin the matching process.</span></li>
+                        <li><strong>Listen for confirmation</strong><span>The horn should chirp once, indicating the vehicle is ready to match sensors.</span></li>
+                        <li><strong>Activate each sensor</strong><span>Follow the activation order below and wait for a horn chirp after each tire.</span></li>
+                    </ol>
+                </article>
+
+                <article class="method-card">
+                    <header class="method-header">
+                        <h3>OBD scan tool</h3>
+                        <p>Best for programmable sensors or OBD-compatible relearns</p>
+                    </header>
+                    <ol class="steps">
+                        <li><strong>Connect the tool</strong><span>Attach an OBD-capable TPMS tool or scan tool to the vehicle's diagnostic port.</span></li>
+                        <li><strong>Select the vehicle</strong><span>Choose the correct Chevrolet make, model, year, and tire setup.</span></li>
+                        <li><strong>Activate or program sensors</strong><span>Activate existing sensors or program replacement sensor IDs as required.</span></li>
+                        <li><strong>Write sensor IDs</strong><span>Follow the tool prompts to transfer the sensor IDs through the OBD port.</span></li>
+                        <li><strong>Verify completion</strong><span>Confirm the relearn is complete and that all four tire positions report correctly.</span></li>
+                    </ol>
+                </article>
+            </div>
+        </section>
+
+        <section class="procedure" id="sensor-order">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Direct TPMS sequence</p>
+                    <h2>Sensor activation order</h2>
+                </div>
+            </div>
+            <div class="sequence" role="list">
+                <article class="sequence-item" role="listitem">
+                    <span class="position">LF</span>
+                    <strong>Left front</strong>
+                    <p>Activate the left-front sensor and wait for the horn chirp.</p>
+                </article>
+                <article class="sequence-item" role="listitem">
+                    <span class="position">RF</span>
+                    <strong>Right front</strong>
+                    <p>Move to the right-front sensor and activate it next.</p>
+                </article>
+                <article class="sequence-item" role="listitem">
+                    <span class="position">RR</span>
+                    <strong>Right rear</strong>
+                    <p>Activate the right-rear sensor after the confirmation chirp.</p>
+                </article>
+                <article class="sequence-item" role="listitem">
+                    <span class="position">LR</span>
+                    <strong>Left rear</strong>
+                    <p>Activate the left-rear sensor to finish the matching process.</p>
+                </article>
+                <article class="sequence-item" role="listitem">
+                    <span class="position">Done</span>
+                    <strong>Confirm relearn</strong>
+                    <p>The horn chirps again or the display confirms that relearn is complete.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="troubleshoot">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Before you begin</p>
+                    <h2>Troubleshooting checks</h2>
+                </div>
+            </div>
+            <div class="callout-grid">
+                <article class="callout">
+                    <h3>Check tire pressure first</h3>
+                    <p>Set all tires to the pressure shown on the vehicle's placard. Incorrect pressures can prevent a successful relearn.</p>
+                </article>
+                <article class="callout">
+                    <h3>Confirm the TPMS type</h3>
+                    <p>Indirect TPMS systems do not need individual sensors relearned. Inflate tires, reset the system, and drive as directed by the vehicle.</p>
+                </article>
+                <article class="callout">
+                    <h3>Use the correct sensor frequency</h3>
+                    <p>Verify 315 MHz or 433 MHz compatibility before installing replacement sensors.</p>
+                </article>
+                <article class="callout">
+                    <h3>If relearn fails</h3>
+                    <p>Restart the procedure, verify the sensor battery, and confirm the tool supports the vehicle's exact model and year.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Fertech Repair · Chevrolet TPMS Relearn Reference
+    </footer>
 </body>
 </html>
-
-
